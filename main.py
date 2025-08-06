@@ -33,7 +33,7 @@ async def workingdm(interaction: discord.Interaction, user_id: str, message: str
 @workingdm.error
 async def workingdm_error(interaction: discord.Interaction, error):
     if isinstance(error, CheckFailure):
-        await interaction.response.send_message("You don't have permission to use this command.", ephemeral=True)
+        await interaction.response.send_message("stop tryna use and steal bot u fucking bozo", ephemeral=True)
 
 # --- Only you can use /workingecho ---
 @tree.command(name="workingecho", description="Echo a message in this channel")
@@ -47,6 +47,6 @@ async def workingecho(interaction: discord.Interaction, message: str, amount: in
 @workingecho.error
 async def workingecho_error(interaction: discord.Interaction, error):
     if isinstance(error, CheckFailure):
-        await interaction.response.send_message("You don't have permission to use this command.", ephemeral=True)
+        await interaction.response.send_message("stop tryna use and steal bot u fucking bozo", ephemeral=True)
 
 client.run(TOKEN)
