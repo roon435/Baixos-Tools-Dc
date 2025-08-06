@@ -17,9 +17,10 @@ async def on_ready():
     print(f"Logged in as {client.user} (ID: {client.user.id})")
     print("Slash commands synced.")
 
+# --- Only you can use /workingdm ---
 @tree.command(name="workingdm", description="DM a user a message multiple times")
 @app_commands.describe(user_id="The user ID", message="Message to send", amount="How many times to send")
-@check(lambda interaction: interaction.user.guild_permissions.administrator)
+@check(lambda interaction: interaction.user.id == 1317632570468335698)
 async def workingdm(interaction: discord.Interaction, user_id: str, message: str, amount: int):
     try:
         user = await client.fetch_user(int(user_id))
@@ -34,11 +35,18 @@ async def workingdm_error(interaction: discord.Interaction, error):
     if isinstance(error, CheckFailure):
         await interaction.response.send_message("You don't have permission to use this command.", ephemeral=True)
 
+# --- Only you can use /workingecho ---
 @tree.command(name="workingecho", description="Echo a message in this channel")
 @app_commands.describe(message="Message to echo", amount="How many times to echo")
+@check(lambda interaction: interaction.user.id == 1317632570468335698)
 async def workingecho(interaction: discord.Interaction, message: str, amount: int):
     await interaction.response.send_message("Echoing...", ephemeral=True)
     for _ in range(amount):
         await interaction.channel.send(message)
+
+@workingecho.error
+async def workingecho_error(interaction: discord.Interaction, error):
+    if isinstance(error, CheckFailure):
+        await interaction.response.send_message("You don't have permission to use this command.", ephemeral=True)
 
 client.run(TOKEN)
