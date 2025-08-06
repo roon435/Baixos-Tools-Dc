@@ -3,6 +3,8 @@ from discord.ext import commands
 from discord import app_commands
 import os
 
+from discord.app_commands import check, CheckFailure
+
 TOKEN = os.getenv("DISCORD_BOT_TOKEN")
 
 intents = discord.Intents.default()
@@ -17,6 +19,7 @@ async def on_ready():
 
 @tree.command(name="workingdm", description="DM a user a message multiple times")
 @app_commands.describe(user_id="The user ID", message="Message to send", amount="How many times to send")
+@check(lambda interaction: interaction.user.guild_permissions.administrator)
 async def workingdm(interaction: discord.Interaction, user_id: str, message: str, amount: int):
     try:
         user = await client.fetch_user(int(user_id))
@@ -25,6 +28,11 @@ async def workingdm(interaction: discord.Interaction, user_id: str, message: str
             await user.send(message)
     except Exception as e:
         await interaction.followup.send(f"Error: {e}", ephemeral=True)
+
+@workingdm.error
+async def workingdm_error(interaction: discord.Interaction, error):
+    if isinstance(error, CheckFailure):
+        await interaction.response.send_message("You don't have permission to use this command.", ephemeral=True)
 
 @tree.command(name="workingecho", description="Echo a message in this channel")
 @app_commands.describe(message="Message to echo", amount="How many times to echo")
